@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hobbly – Demo App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Hobbly</h1>
+    <p>Discover local hobbies near you</p>
+  </header>
+
+  <nav class="nav">
+    <button onclick="showUserView()">Mobile App</button>
+    <button onclick="showAdminView()">Admin Panel</button>
+  </nav>
+
+  <main class="main">
+    <!-- USER VIEW -->
+    <section id="userView">
+      <h2>Nearby Activities</h2>
+      <label>
+        Filter by age group:
+        <select id="ageFilter" onchange="renderActivities()">
+          <option value="all">All</option>
+          <option value="children">Children</option>
+          <option value="families">Families</option>
+          <option value="seniors">Seniors</option>
+        </select>
+      </label>
+      <div id="activityList"></div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="adminView" class="hidden">
+      <h2>Admin Panel</h2>
+      <div class="card">
+        <h3>Create Activity</h3>
+        <label>Title<input id="titleInput" /></label>
+        <label>Age Group
+          <select id="ageInput">
+            <option value="children">Children</option>
+            <option value="families">Families</option>
+            <option value="seniors">Seniors</option>
+          </select>
+        </label>
+        <label>Description<input id="descInput" /></label>
+        <button onclick="addActivity()">Add Activity</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
